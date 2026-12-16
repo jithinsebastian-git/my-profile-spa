@@ -8,48 +8,79 @@
         <div class="absolute -top-20 -left-20 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
         <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl animate-pulse-slow delay-200"></div>
       </div>
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-        <div class="text-center lg:text-left lg:max-w-2xl">
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-            <span class="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent typewriter">
-              Full-Stack Developer
-            </span>
-          </h1>
-          <p class="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed">
-            Transforming ideas into enterprise-grade solutions with 10+ years of expertise in
-            cloud architecture, agile transformation, and team leadership.
-          </p>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,.85fr)] gap-10 lg:gap-14 items-center">
+          <div class="text-center lg:text-left">
+            <div
+              v-if="availability.enabled"
+              class="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-sky-400/20 bg-sky-400/8 text-sky-300 text-xs font-semibold uppercase tracking-[0.18em]"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              {{ availability.text }}
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+              <span class="bg-linear-to-r from-sky-300 via-blue-400 to-violet-400 bg-clip-text text-transparent typewriter">
+                Full-Stack Developer
+              </span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed">
+              Transforming ideas into enterprise-grade solutions with 10+ years of expertise in
+              cloud architecture, agile transformation, and team leadership.
+            </p>
 
-          <!-- Stats -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
-            <div class="bg-slate-700/50 backdrop-blur-sm rounded-xl p-6 text-center border border-slate-600 animate-fade-in-up animation-delay-200">
-              <div class="text-3xl font-bold text-white mb-1">10+</div>
-              <div class="text-slate-300 text-sm">Years Experience</div>
+            <!-- Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+              <div class="bg-slate-700/50 backdrop-blur-sm rounded-xl p-5 text-center border border-slate-600 animate-fade-in-up animation-delay-200">
+                <div class="text-3xl font-bold text-white mb-1">10+</div>
+                <div class="text-slate-300 text-sm">Years Experience</div>
+              </div>
+              <div class="bg-slate-700/50 backdrop-blur-sm rounded-xl p-5 text-center border border-slate-600 animate-fade-in-up animation-delay-400">
+                <div class="text-3xl font-bold text-white mb-1">20+</div>
+                <div class="text-slate-300 text-sm">Engineers Mentored</div>
+              </div>
+              <div class="bg-slate-700/50 backdrop-blur-sm rounded-xl p-5 text-center border border-slate-600 animate-fade-in-up animation-delay-600">
+                <div class="text-3xl font-bold text-white mb-1">30+</div>
+                <div class="text-slate-300 text-sm">Projects Delivered</div>
+              </div>
             </div>
-            <div class="bg-slate-700/50 backdrop-blur-sm rounded-xl p-6 text-center border border-slate-600 animate-fade-in-up animation-delay-400">
-              <div class="text-3xl font-bold text-white mb-1">20+</div>
-              <div class="text-slate-300 text-sm">Engineers Mentored</div>
-            </div>
-            <div class="bg-slate-700/50 backdrop-blur-sm rounded-xl p-6 text-center border border-slate-600 animate-fade-in-up animation-delay-600">
-              <div class="text-3xl font-bold text-white mb-1">30+</div>
-              <div class="text-slate-300 text-sm">Projects Delivered</div>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <router-link
+                to="/experience"
+                class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200 shadow-lg"
+              >
+                View Experience
+              </router-link>
+              <router-link
+                to="/projects"
+                class="bg-gray-800 text-white border border-gray-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors duration-200"
+              >
+                Explore Projects
+              </router-link>
             </div>
           </div>
 
-          <!-- CTA Buttons -->
-          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <router-link
-              to="/experience"
-              class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200 shadow-lg"
-            >
-              View Experience
-            </router-link>
-            <router-link
-              to="/projects"
-              class="bg-gray-800 text-white border border-gray-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors duration-200"
-            >
-              Explore Projects
-            </router-link>
+          <div class="hidden lg:block" aria-hidden="true">
+            <div class="hero-terminal rounded-2xl border border-sky-400/20 bg-slate-950/70 backdrop-blur-xl p-5 shadow-2xl">
+              <div class="flex items-center gap-2 pb-4 border-b border-slate-700/70">
+                <span class="w-3 h-3 rounded-full bg-rose-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-auto text-xs text-slate-500 font-mono">jithin.profile</span>
+              </div>
+              <div class="py-5 font-mono text-sm leading-7">
+                <p><span class="text-violet-400">const</span> <span class="text-sky-300">engineer</span> = {</p>
+                <p class="pl-5"><span class="text-slate-400">role:</span> <span class="text-emerald-300">"Technology Lead"</span>,</p>
+                <p class="pl-5"><span class="text-slate-400">focus:</span> [<span class="text-emerald-300">"Cloud"</span>, <span class="text-emerald-300">"Scale"</span>, <span class="text-emerald-300">"People"</span>],</p>
+                <p class="pl-5"><span class="text-slate-400">mode:</span> <span class="text-amber-300">"always improving"</span></p>
+                <p>};</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-700/70 text-xs font-mono">
+                <span class="text-emerald-400">● Systems operational</span>
+                <span class="text-slate-500">2026</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -99,7 +130,7 @@
 
       <div class="max-w-4xl mx-auto space-y-8">
         <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
+          <div class="shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
           <div class="flex-1">
             <div class="text-sm text-gray-400 mb-1">Nov 2018 – Jun 2025</div>
             <h3 class="text-xl font-semibold text-white mb-1">Technology Lead</h3>
@@ -108,7 +139,7 @@
           </div>
         </div>
         <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
+          <div class="shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
           <div class="flex-1">
             <div class="text-sm text-gray-400 mb-1">Jan 2018 – Oct 2018</div>
             <h3 class="text-xl font-semibold text-white mb-1">Senior .NET Developer</h3>
@@ -117,7 +148,7 @@
           </div>
         </div>
         <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
+          <div class="shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
           <div class="flex-1">
             <div class="text-sm text-gray-400 mb-1">Feb 2017 – Sep 2017</div>
             <h3 class="text-xl font-semibold text-white mb-1">Software Engineer L3</h3>
@@ -126,7 +157,7 @@
           </div>
         </div>
         <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
+          <div class="shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
           <div class="flex-1">
             <div class="text-sm text-gray-400 mb-1">Dec 2014 – Jan 2017</div>
             <h3 class="text-xl font-semibold text-white mb-1">Senior .NET Developer</h3>
@@ -299,8 +330,15 @@
 </template>
 
 <script>
+import availability from '../data/availability.json'
+
 export default {
-  name: 'Home'
+  name: 'Home',
+  data() {
+    return {
+      availability
+    }
+  }
 }
 </script>
 

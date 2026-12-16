@@ -23,7 +23,7 @@
           :key="i"
         >
           <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
+            <div class="shrink-0 w-4 h-4 bg-blue-600 rounded-full mt-2"></div>
             <div class="flex-1">
               <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
                 <div>

@@ -4,6 +4,14 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem('theme')
+            const theme = savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+            document.documentElement.dataset.theme = theme
+            document.documentElement.style.colorScheme = theme
+        })()
+    </script>
     <title>Jithin Sebastian</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>

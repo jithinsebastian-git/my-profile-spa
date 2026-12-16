@@ -87,7 +87,7 @@
     >
       <div class="bg-slate-800/95 backdrop-blur-md rounded-2xl max-w-2xl w-full max-h-[90vh] border border-slate-600/50 shadow-2xl flex flex-col">
         <!-- Fixed Header -->
-        <div class="p-6 lg:p-8 border-b border-slate-600/30 flex-shrink-0">
+        <div class="p-6 lg:p-8 border-b border-slate-600/30 shrink-0">
           <div class="flex justify-between items-start">
             <div>
               <h3 class="text-2xl font-bold text-white">{{ activeProject.title }}</h3>
