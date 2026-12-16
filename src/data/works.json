@@ -1,0 +1,23 @@
+[
+    {
+        "title": "DocMask",
+        "shortDescription": "A private, offline Android app for applying watermarks to images and PDFs.",
+        "description": "DocMask is a fully offline document watermarking app for Android. It helps users add text or image watermarks, process PDFs and images locally, and manage exports through a private on-device vault. All processing stays on the device, with no analytics, tracking, cloud uploads, or document data collection.",
+        "images": [
+            {
+                "src": "/works/docmask/icon.webp",
+                "alt": "DocMask app icon"
+            }
+        ],
+        "links": [
+            {
+                "label": "Privacy Policy",
+                "url": "/works/docmask/privacy"
+            },
+            {
+                "label": "View App Details",
+                "url": "/works/docmask"
+            }
+        ]
+    }
+]
