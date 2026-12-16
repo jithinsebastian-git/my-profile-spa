@@ -10,7 +10,7 @@
         "setup": "node -e \"const fs=require('fs'); const content = 'VITE_API_URL=http://localhost:3001\\nVITE_API_KEY=your_local_api_key_here\\n'; if (fs.existsSync('.env.local')) { console.log('.env.local already exists.'); process.exit(0); } fs.writeFileSync('.env.local', content); console.log('.env.local created with sample values. Please update it with your configuration.');\""
     },
     "dependencies": {
-        "vue": "^3.3.0",
+        "vue": "^3.5.47",
         "vue-router": "^4.2.0"
     },
     "devDependencies": {
