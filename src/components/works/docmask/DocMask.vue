@@ -1,9 +1,14 @@
 <template>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <section class="docmask-hero rounded-2xl border overflow-hidden mb-8">
+      <img
+        src="/works/docmask/feature-graphic.png"
+        alt="DocMask 100% offline document watermarking"
+        class="w-full aspect-[2.048/1] object-cover border-b"
+      />
       <div class="grid lg:grid-cols-[auto_1fr] gap-6 items-center p-8 lg:p-10">
         <img
-          src="/works/docmask/icon.webp"
+          src="/works/docmask/icon-512.png"
           alt="DocMask app icon"
           class="w-28 h-28 sm:w-36 sm:h-36 rounded-[28px] object-cover border shadow-xl"
         />

@@ -23,9 +23,9 @@
       >
         <div class="work-card-image rounded-xl mb-5 overflow-hidden">
           <img
-            v-if="work.images?.[0]?.src"
-            :src="work.images[0].src"
-            :alt="work.images[0].alt || work.title"
+            v-if="work.icon || work.images?.[0]?.src"
+            :src="work.icon || work.images[0].src"
+            :alt="`${work.title} app icon`"
             class="w-full h-full object-cover"
           />
           <div v-else class="w-full h-full flex items-center justify-center">
@@ -78,20 +78,12 @@
         </header>
 
         <div class="overflow-y-auto">
-          <div v-if="activeWork.images?.length" class="work-gallery grid grid-cols-1 sm:grid-cols-2 gap-3 p-5 sm:p-6 pb-0">
-            <figure
-              v-for="(image, imageIndex) in activeWork.images"
-              :key="image.src || imageIndex"
-              class="work-gallery-image overflow-hidden rounded-xl border"
-            >
-              <img :src="image.src" :alt="image.alt || `${activeWork.title} preview ${imageIndex + 1}`" class="w-full h-full object-cover" />
-            </figure>
-          </div>
-
-          <div v-else class="p-5 sm:p-6 pb-0">
-            <div class="work-gallery-placeholder rounded-xl border flex items-center justify-center">
-              <span class="font-mono text-sm">APP SCREENSHOTS</span>
-            </div>
+          <div v-if="activeWork.featureGraphic" class="work-feature-header shrink-0">
+            <img
+              :src="activeWork.featureGraphic"
+              :alt="`${activeWork.title} feature graphic`"
+              class="w-full h-full object-cover"
+            />
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 p-5 sm:p-6">

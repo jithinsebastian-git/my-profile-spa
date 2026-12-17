@@ -3,7 +3,7 @@
     <article class="privacy-card rounded-2xl border p-6 sm:p-9 lg:p-12">
       <header class="privacy-header text-center pb-8 mb-8 border-b">
         <img
-          src="/works/docmask/icon.webp"
+          src="/works/docmask/icon-512.png"
           alt="DocMask app icon"
           class="w-16 h-16 rounded-2xl object-cover mx-auto mb-4 border"
         />
