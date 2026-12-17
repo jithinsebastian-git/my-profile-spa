@@ -63,6 +63,51 @@
             <span aria-hidden="true">→</span>
           </router-link>
         </div>
+
+        <section v-if="screenshots.length" class="docmask-gallery mt-8" aria-label="App screenshots">
+          <h2 class="text-lg font-bold mb-4">Screenshots</h2>
+          <div class="docmask-gallery-frame">
+            <img
+              :key="activeScreenshot.src"
+              :src="activeScreenshot.src"
+              :alt="activeScreenshot.alt"
+              class="docmask-gallery-image"
+            />
+          </div>
+          <div v-if="screenshots.length > 1" class="docmask-gallery-controls">
+            <button
+              type="button"
+              class="docmask-gallery-control"
+              aria-label="Previous screenshot"
+              @click="showPreviousScreenshot"
+            >
+              ←
+            </button>
+            <div class="docmask-gallery-dots" role="group" aria-label="Choose screenshot">
+              <button
+                v-for="(screenshot, index) in screenshots"
+                :key="screenshot.src"
+                type="button"
+                class="docmask-gallery-dot"
+                :class="{ 'is-active': activeScreenshotIndex === index }"
+                :aria-label="`Show screenshot ${index + 1}`"
+                :aria-pressed="activeScreenshotIndex === index"
+                @click="activeScreenshotIndex = index"
+              ></button>
+            </div>
+            <button
+              type="button"
+              class="docmask-gallery-control"
+              aria-label="Next screenshot"
+              @click="showNextScreenshot"
+            >
+              →
+            </button>
+          </div>
+          <p class="docmask-gallery-count" aria-live="polite">
+            Screenshot {{ activeScreenshotIndex + 1 }} of {{ screenshots.length }}
+          </p>
+        </section>
       </aside>
     </div>
 
@@ -73,8 +118,32 @@
 </template>
 
 <script>
+import worksData from '../../../data/works.json'
+
 export default {
-  name: 'DocMask'
+  name: 'DocMask',
+  data() {
+    const docMask = worksData.works.find((work) => work.title === 'DocMask')
+
+    return {
+      screenshots: docMask?.images ?? [],
+      activeScreenshotIndex: 0
+    }
+  },
+  computed: {
+    activeScreenshot() {
+      return this.screenshots[this.activeScreenshotIndex]
+    }
+  },
+  methods: {
+    showPreviousScreenshot() {
+      this.activeScreenshotIndex =
+        (this.activeScreenshotIndex - 1 + this.screenshots.length) % this.screenshots.length
+    },
+    showNextScreenshot() {
+      this.activeScreenshotIndex = (this.activeScreenshotIndex + 1) % this.screenshots.length
+    }
+  }
 }
 </script>
 
@@ -84,6 +153,69 @@ export default {
   background: #fafdff;
   border-color: rgba(71, 85, 105, 0.16);
   box-shadow: 0 18px 50px rgba(51, 65, 85, 0.10);
+}
+
+.docmask-gallery-frame {
+  height: 280px;
+  overflow: hidden;
+  border: 1px solid rgba(71, 85, 105, 0.16);
+  border-radius: 0.75rem;
+  background: #0b1220;
+}
+
+.docmask-gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.docmask-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.docmask-gallery-control {
+  min-width: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(71, 85, 105, 0.16);
+  border-radius: 0.5rem;
+  color: #075985;
+  background: #ffffff;
+  font-weight: 600;
+}
+
+.docmask-gallery-control:hover {
+  border-color: rgba(14, 165, 233, 0.5);
+  background: #eff8ff;
+}
+
+.docmask-gallery-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.docmask-gallery-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #94a3b8;
+}
+
+.docmask-gallery-dot.is-active {
+  width: 1.25rem;
+  background: #0284c7;
+}
+
+.docmask-gallery-count {
+  margin-top: 0.5rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  text-align: center;
 }
 
 .docmask-kicker {
@@ -119,6 +251,20 @@ export default {
 :root:not([data-theme="light"]) .docmask-link {
   background: #131d2d;
   border-color: rgba(125, 211, 252, 0.16);
+}
+
+:root:not([data-theme="light"]) .docmask-gallery-frame {
+  border-color: rgba(125, 211, 252, 0.16);
+}
+
+:root:not([data-theme="light"]) .docmask-gallery-control {
+  border-color: rgba(125, 211, 252, 0.16);
+  color: #eaf6ff;
+  background: #101725;
+}
+
+:root:not([data-theme="light"]) .docmask-gallery-count {
+  color: #a9b7c8;
 }
 
 :root:not([data-theme="light"]) .docmask-copy,
