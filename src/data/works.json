@@ -1,7 +1,7 @@
 {
     "layout": {
-        "showHeader": true,
-        "showFooter": true
+        "showHeader": false,
+        "showFooter": false
     },
     "works": [
         {
