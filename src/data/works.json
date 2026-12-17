@@ -1,33 +1,39 @@
-[
-    {
-        "title": "DocMask",
-        "shortDescription": "A private, offline Android app for applying watermarks to images and PDFs.",
-        "description": "DocMask is a fully offline document watermarking app for Android. It helps users add text or image watermarks, process PDFs and images locally, and manage exports through a private on-device vault. All processing stays on the device, with no analytics, tracking, cloud uploads, or document data collection.",
-        "icon": "/works/docmask/icon-512.png",
-        "featureGraphic": "/works/docmask/feature-graphic.png",
-        "images": [
-            {
-                "src": "/works/docmask/screenshot-vault.png",
-                "alt": "DocMask document vault"
-            },
-            {
-                "src": "/works/docmask/screenshot-editor.png",
-                "alt": "DocMask watermark editor"
-            },
-            {
-                "src": "/works/docmask/screenshot-export.png",
-                "alt": "DocMask export screen"
-            }
-        ],
-        "links": [
-            {
-                "label": "Privacy Policy",
-                "url": "/works/docmask/privacy"
-            },
-            {
-                "label": "View App Details",
-                "url": "/works/docmask"
-            }
-        ]
-    }
-]
+{
+    "layout": {
+        "showHeader": true,
+        "showFooter": true
+    },
+    "works": [
+        {
+            "title": "DocMask",
+            "shortDescription": "A private, offline Android app for applying watermarks to images and PDFs.",
+            "description": "DocMask is a fully offline document watermarking app for Android. It helps users add text or image watermarks, process PDFs and images locally, and manage exports through a private on-device vault. All processing stays on the device, with no analytics, tracking, cloud uploads, or document data collection.",
+            "icon": "/works/docmask/icon-512.png",
+            "featureGraphic": "/works/docmask/feature-graphic.png",
+            "images": [
+                {
+                    "src": "/works/docmask/screenshot-vault.png",
+                    "alt": "DocMask document vault"
+                },
+                {
+                    "src": "/works/docmask/screenshot-editor.png",
+                    "alt": "DocMask watermark editor"
+                },
+                {
+                    "src": "/works/docmask/screenshot-export.png",
+                    "alt": "DocMask export screen"
+                }
+            ],
+            "links": [
+                {
+                    "label": "Privacy Policy",
+                    "url": "/works/docmask/privacy"
+                },
+                {
+                    "label": "View App Details",
+                    "url": "/works/docmask"
+                }
+            ]
+        }
+    ]
+}
