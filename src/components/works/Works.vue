@@ -117,13 +117,13 @@
 </template>
 
 <script>
-import works from '../../data/works.json'
+import worksData from '../../data/works.json'
 
 export default {
   name: 'Works',
   data() {
     return {
-      works,
+      works: worksData.works,
       activeWorkIndex: null
     }
   },

@@ -1,7 +1,7 @@
 <template>
   <div class="app-shell min-h-screen flex flex-col">
     <!-- Header -->
-    <header class="app-header shadow-lg border-b sticky top-0 z-50">
+    <header v-if="!isWorksRoute || worksLayout.showHeader" class="app-header shadow-lg border-b sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
           <!-- Logo/Name -->
@@ -172,7 +172,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="app-footer text-slate-300 py-8">
+    <footer v-if="!isWorksRoute || worksLayout.showFooter" class="app-footer text-slate-300 py-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <p class="text-sm">&copy; 2026 Jithin Sebastian. All rights reserved.</p>
       </div>
@@ -182,9 +182,18 @@
 
 <script>
 import { trackVisitor } from './utils/analytics'
+import worksData from './data/works.json'
 
 export default {
   name: 'App',
+  computed: {
+    isWorksRoute() {
+      return this.$route.path === '/works' || this.$route.path.startsWith('/works/')
+    },
+    worksLayout() {
+      return worksData.layout
+    }
+  },
   data() {
     return {
       isMobileMenuOpen: false,
