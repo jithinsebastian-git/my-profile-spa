@@ -6,6 +6,7 @@ import Awards from '../components/Awards.vue'
 import Works from '../components/works/Works.vue'
 import DocMask from '../components/works/docmask/DocMask.vue'
 import DocMaskPrivacy from '../components/works/docmask/DocMaskPrivacy.vue'
+import ArchitectPortfolio from '../portfolio/ar-jithin-cyril/ArchitectPortfolio.vue'
 
 const routes = [
     { path: '/', name: 'Home', component: Home },
@@ -15,6 +16,7 @@ const routes = [
     { path: '/works', name: 'Works', component: Works }, // Registered hidden route
     { path: '/works/docmask/privacy', name: 'DocMaskPrivacy', component: DocMaskPrivacy },
     { path: '/works/docmask', name: 'DocMask', component: DocMask },
+    { path: '/portfolio/ar-jithin-cyril', name: 'ArchitectPortfolio', component: ArchitectPortfolio, meta: { standalone: true } },
     { path: '/:pathMatch(.*)*', redirect: '/' } // Redirect unknown paths to Home
 ]
 
